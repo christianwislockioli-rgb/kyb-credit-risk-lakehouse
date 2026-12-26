@@ -1,6 +1,6 @@
 # Motor de Risco de Crédito PJ & Detecção de Contágio Societário (KYB)
 
-![Arquitetura Executiva](docs/imagens/arquitetura_executiva.png)
+![Arquitetura Executiva](docs/image/arquitetura_executiva.png)
 
 > **Aviso:** O score cadastral e fiscal deste projeto é um índice experimental, baseado apenas em dados públicos abertos para estudo e portfólio. Não é bureau de crédito e não substitui análise formal de compliance ou concessão.
 
