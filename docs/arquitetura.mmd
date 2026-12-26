@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph GOV ["GOVERNANÇA TRANSVERSAL — UNITY CATALOG (FASE 2 & 4)"]
+        direction LR
+        UC1["Unity Catalog<br/>Lineage & Auditing<br/>(Isolamento dev_ / prod_)"] -->
+        UC2["LGPD & PII Masking<br/>Tags PII + Column Masking<br/>(Sócios PF / CPF)"] -->
+        UC3["Catalog Discovery<br/>COMMENT + PK/FK RELY<br/>information_schema"]
+    end
+
+    subgraph FLOW ["FLUXO PRINCIPAL DO DADO — LAKEHOUSE MEDALLION KYB"]
+        direction LR
+        SRC["FONTES OFICIAIS (FASE 3)<br/>• Receita Federal (CNPJ/QSA CSV)<br/>• PGFN Dívida Ativa (CSV)<br/>• CGU CEIS/CNEP (CSV/API)<br/>• BCB SCR.data + SGS (CSV/REST)"]
+        --> LND["00_LANDING (FASE 3)<br/>Extrator Python (GH Actions)<br/>UC Managed Volumes<br/>Checkpoints Versionados"]
+        --> BRZ["01_BRONZE (FASE 3)<br/>Auto Loader (availableNow=True)<br/>_rescued_data + Imutável<br/>encoding/sep/schemaHints"]
+        --> SLV["02_SILVER (FASE 4)<br/>Clean • Deduplicate • MERGE<br/>DECIMAL(18,4) • UTC • ODCS<br/>Deletion Vectors • CDF • 128 MB"]
+        --> GLD["03_GOLD (FASE 5)<br/>dbt-databricks Star Schema<br/>• fct_risco_credito_pj (Score 0-100)<br/>• dim_empresa_scd2 (Point-in-Time)<br/>• brg_empresa_socio (Contágio N:N)<br/>• dim_cnae_risco_bcb + dim_calendario"]
+        --> SRV["CONSUMO & PRODUTO (FASE 8)<br/>Databricks App / Streamlit<br/>• Aba 1: Raio-X por CNPJ<br/>• Aba 2: Painel Macro & Quarentena<br/>SQL Warehouse (2X-Small)"]
+
+        SLV -.-> QTN["99_QUARANTINE<br/>CNPJ/Data Inválidos<br/>Encoding Quebrado<br/>Circuit Breaker"]
+    end
+
+    subgraph OPS ["AUTOMAÇÃO, IaC, PERFORMANCE & DAY 2 (FASES 6, 7 & 8)"]
+        direction LR
+        CI["GitHub Actions CI/CD<br/>ruff • sqlfluff • mypy • bandit<br/>pip-audit • gitleaks • pytest"]
+        --> DABS["Databricks Asset Bundles<br/>databricks.yml • .whl<br/>pause_status: PAUSED (dev)"]
+        --> OBS["Observabilidade & Day 2<br/>98_ops.pipeline_audit_log<br/>Reconciliação (EXCEPT) • Quarentena<br/>Liquid Clustering • RESTORE • RUNBOOK"]
+    end
+
+    GOV -.-> FLOW
+    FLOW -.-> OPS
