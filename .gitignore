@@ -1,0 +1,38 @@
+# Python & Ambientes
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Build & Binários (nunca commitar .whl ou .jar)
+dist/
+build/
+*.egg-info/
+*.whl
+*.jar
+
+# Segredos & Variáveis Locais
+.env
+.env.*
+!.env.example
+
+# Databricks & dbt
+.databricks/
+src/**/dbt_project/target/
+src/**/dbt_project/dbt_packages/
+src/**/dbt_project/logs/
+
+# Dados brutos locais (sempre vão para 00_landing Volumes)
+data/
+*.csv
+*.zip
+*.parquet
+!tests/fixtures/**
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/

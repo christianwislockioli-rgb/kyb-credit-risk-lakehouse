@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kyb-credit-risk"
+version = "0.2.0"
+description = "Motor de Risco de Crédito PJ & Detecção de Contágio Societário (KYB) no Databricks Lakehouse"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "structlog>=24.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.7.9",
+    "detect-secrets>=1.5.0",
+    "mypy>=1.11.0",
+    "pip-audit>=2.7.3",
+    "pre-commit>=3.8.0",
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+    "sqlfluff>=3.1.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kyb_credit_risk"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "N"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+skips = ["B101"]
+
+[tool.sqlfluff.core]
+dialect = "databricks"
+templater = "raw"
+max_line_length = 120
+
+[tool.sqlfluff.indentation]
+indent_unit = "space"
+tab_space_size = 4
+
+[tool.sqlfluff.rules.capitalisation.keywords]
+capitalisation_policy = "upper"
