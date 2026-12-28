@@ -1,1 +1,2 @@
+# sqlfluff 3.1.1 parser does not support Databricks CREATE VOLUME DDL yet
 setup/01_unity_catalog_ddl.sql
